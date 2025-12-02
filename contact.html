@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты - Golden Sail</title>
+    <link rel="stylesheet" href="CSS/style-contact.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">
+                    <img src="Logo.png" 
+                         alt="Golden Sail Logo" 
+                         class="logo-image">
+                    <div class="logo-text">
+                        <span class="logo-title">Golden Sail</span>
+                        <span class="logo-subtitle">TRAVEL AGENCY</span>
+                    </div>
+                </a>
+                <input type="checkbox" id="menu-toggle" class="menu-toggle">
+                <label for="menu-toggle" class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </label>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="tours.html">Туры</a></li>
+                    <li><a href="about.html">О компании</a></li>
+                    <li><a href="blog.html">Блог</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="contact.html">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <h1>Свяжитесь с нами</h1>
+        <p>Мы готовы ответить на все ваши вопросы</p>
+    </section>
+
+    <section class="contact-section">
+        <div class="container">
+            <div class="contact-grid">
+                
+                <!-- 1. Скрытый чекбокс (триггер модального окна) 
+                     Я разместил его перед формой, чтобы CSS-селектор ~ сработал -->
+                <input type="checkbox" id="privacy-modal-toggle" class="modal-toggle-input">
+
+                <div class="contact-form-wrapper">
+                    <h2>Форма обратной связи</h2>
+                    <div class="form-info">
+                        <p><strong><img src="SVG/pushpin.svg" alt="📌" width="16" height="16"> Важная информация:</strong></p>
+                        <p>После отправки формы наш менеджер свяжется с вами в течение 24 часов для подтверждения бронирования и уточнения всех деталей вашего путешествия.</p>
+                    </div>
+                    
+                    <form class="contact-form">
+                        <div class="form-group">
+                            <label for="name">Ваши имя и фамилия *</label>
+                            <input type="text" id="name" name="name" placeholder="Иван Иванов" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Электронная почта *</label>
+                            <input type="email" id="email" name="email" placeholder="example@mail.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Телефон</label>
+                            <input type="tel" id="phone" name="phone" placeholder="+7 (900) 123-45-67">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subject">Тема обращения *</label>
+                            <select id="subject" name="subject" required>
+                                <option value="">Выберите тему</option>
+                                <option value="booking">Бронирование тура</option>
+                                <option value="consultation">Консультация</option>
+                                <option value="question">Вопрос о туре</option>
+                                <option value="feedback">Отзыв</option>
+                                <option value="other">Другое</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Сообщение *</label>
+                            <textarea id="message" name="message" placeholder="Расскажите нам о ваших пожеланиях..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="submit-btn">Отправить заявку</button>
+
+                        <!-- 2. Текст согласия с лейблом-ссылкой -->
+                        <div class="privacy-agreement">
+                            Нажимая данную кнопку, вы соглашаетесь на 
+                            <label for="privacy-modal-toggle" class="privacy-link">обработку персональных данных</label>.
+                        </div>
+                    </form>
+                </div>
+
+                <div id="privacy-modal" class="modal-overlay">
+                    <div class="modal-content">
+                        <label for="privacy-modal-toggle" class="modal-close-btn">&times;</label>
+                        <h2>Политика конфиденциальности и Согласие на обработку персональных данных</h2>
+                        
+                        <p><strong>Часть 1. Согласие на обработку персональных данных</strong></p>
+                        <p>Настоящим, нажимая кнопку "Отправить заявку", я (далее – "Субъект") свободно, своей волей и в своем интересе даю конкретное, информированное и сознательное согласие турагентству "Golden Sail" (далее – "Оператор"), расположенному по адресу: Москва, Тверская улица, д. 15, на обработку моих персональных данных, предоставленных в настоящей форме.</p>
+
+                        <p><strong>1. Персональные данные, на обработку которых дается согласие:</strong></p>
+                        <ul>
+                            <li>Фамилия, имя;</li>
+                            <li>Номер контактного телефона;</li>
+                            <li>Адрес электронной почты (e-mail);</li>
+                            <li>Иные данные, указанные в поле "Сообщение".</li>
+                        </ul>
+
+                        <p><strong>2. Цели обработки персональных данных:</strong></p>
+                        <ul>
+                            <li>Обработка заявки Субъекта.</li>
+                            <li>Установление обратной связи с Субъектом для уточнения деталей, предоставления информации об услугах и подтверждения бронирования.</li>
+                            <li>Направление Субъекту информационных и маркетинговых сообщений, связанных с деятельностью Оператора.</li>
+                        </ul>
+
+                        <p><strong>3. Перечень действий с персональными данными:</strong></p>
+                        <p>Сбор, запись, систематизация, накопление, хранение, уточнение (обновление, изменение), извлечение, использование, передача (предоставление, доступ, в том числе третьим лицам – партнерам, таким как отели, авиакомпании, визовые центры, если это необходимо для исполнения заявки), обезличивание, блокирование, удаление, уничтожение персональных данных.</p>
+                        
+                        <p><strong>4. Срок действия согласия:</strong></p>
+                        <p>Настоящее согласие действует со дня его предоставления и в течение 3 (трех) лет после достижения целей обработки или до момента отзыва Субъектом настоящего согласия.</p>
+
+                        <p><strong>5. Порядок отзыва согласия:</strong></p>
+                        <p>Настоящее согласие может быть отозвано Субъектом в любой момент. Для отзыва согласия Субъекту необходимо направить письменное уведомление Оператору на электронный адрес <a href="mailto:info@goldensail.ru">info@goldensail.ru</a> с пометкой "Отзыв согласия на обработку ПД".</p>
+                        
+                        <hr style="margin: 2rem 0; border: 0; border-top: 1px solid rgba(10, 77, 104, 0.2);">
+
+                        <p><strong>Часть 2. Политика конфиденциальности</strong></p>
+                        
+                        <p><strong>1. Термины и определения</strong></p>
+                        <ul>
+                            <li><strong>Оператор:</strong> Туристическое агентство "Golden Sail".</li>
+                            <li><strong>Субъект:</strong> Любой посетитель веб-сайта, предоставивший свои персональные данные.</li>
+                            <li><strong>Сайт:</strong> Веб-сайт, размещенный в сети Интернет, на котором расположена данная форма.</li>
+                            <li><strong>Персональные данные (ПД):</strong> Любая информация, относящаяся к Субъекту.</li>
+                            <li><strong>Обработка ПД:</strong> Любые действия с ПД, совершаемые с использованием средств автоматизации или без них.</li>
+                        </ul>
+
+                        <p><strong>2. Общие положения</strong></p>
+                        <p>2.1. Настоящая Политика конфиденциальности (далее – Политика) разработана в соответствии с Федеральным законом РФ от 27.07.2006 г. № 152-ФЗ "О персональных данных" и другими нормативными актами РФ.</p>
+                        <p>2.2. Политика определяет порядок обработки ПД и меры по обеспечению их безопасности, принимаемые Оператором с целью защиты прав и свобод человека и гражданина при обработке его ПД.</p>
+                        <p>2.3. Использование Субъектом Сайта и предоставление ПД через форму обратной связи означает его безоговорочное согласие с настоящей Политикой.</p>
+
+                        <p><strong>3. Состав и категории обрабатываемых данных</strong></p>
+                        <p>Оператор обрабатывает ПД, которые Субъект добровольно предоставляет при заполнении формы обратной связи (п. 1 Согласия).</p>
+
+                        <p><strong>4. Принципы и условия обработки ПД</strong></p>
+                        <p>4.1. Обработка ПД осуществляется на законной и справедливой основе.</p>
+                        <p>4.2. Обработка ограничивается достижением конкретных, заранее определенных и законных целей (п. 2 Согласия).</p>
+                        <p>4.3. Оператор обеспечивает конфиденциальность ПД и не раскрывает их третьим лицам без согласия Субъекта, за исключением случаев, предусмотренных п. 3 Согласия и законодательством РФ.</p>
+                        <p>4.4. Хранение ПД осуществляется не дольше, чем этого требуют цели их обработки.</p>
+
+                        <p><strong>5. Меры по обеспечению безопасности ПД</strong></p>
+                        <p>5.1. Оператор принимает необходимые правовые, организационные и технические меры для защиты ПД от неправомерного или случайного доступа, уничтожения, изменения, блокирования, копирования, распространения, а также от иных неправомерных действий третьих лиц.</p>
+                        <p>5.2. Меры включают в себя: ограничение доступа к ПД для сотрудников, не имеющих прямого отношения к обработке запроса; использование современных программно-технических средств защиты; регулярный мониторинг и аудит безопасности.</p>
+
+                        <p><strong>6. Права Субъекта</strong></p>
+                        <p>Субъект имеет право:</p>
+                        <ul>
+                            <li>Получать информацию, касающуюся обработки его ПД.</li>
+                            <li>Требовать уточнения (обновления, изменения) своих ПД.</li>
+                            <li>Требовать блокирования или уничтожения своих ПД, если они являются неполными, устаревшими, неточными или не требуются для заявленной цели обработки.</li>
+                            <li>Отозвать свое согласие на обработку ПД (п. 5 Согласия).</li>
+                        </ul>
+
+                        <p><strong>7. Заключительные положения</strong></p>
+                        <p>7.1. Оператор вправе вносить изменения в настоящую Политику в одностороннем порядке. Новая редакция Политики вступает в силу с момента ее размещения на Сайте.</p>
+                        <p>7.2. Все вопросы, не урегулированные настоящей Политикой, разрешаются в соответствии с действующим законодательством РФ.</p>
+                        <p>7.3. Для связи с Оператором по вопросам, связанным с обработкой ПД, Субъект может использовать адрес электронной почты: <a href="mailto:info@goldensail.ru">info@goldensail.ru</a>.</p>
+                    </div>
+                </div>
+
+                <div class="contact-info">
+                    <div class="info-card">
+                        <h3><span class="info-icon"><img src="SVG/telephone.svg" alt="📞" width="26" height="26"></span> Телефон</h3>
+                        <p><a href="tel:+74951234567">+7 (495) 123-45-67</a></p>
+                        <p><a href="tel:+79001234567">+7 (900) 123-45-67</a> (WhatsApp)</p>
+                        <p style="color: #999; font-size: 0.9rem;">Пн-Пт: 9:00-21:00; Сб-Вс: 10:00-18:00</p>
+                    </div>
+
+                    <div class="info-card">
+                        <h3><span class="info-icon"><img src="SVG/email_form.svg" alt="✉️" width="28" height="28"></span> Email</h3>
+                        <p><a href="mailto:info@goldensail.ru">info@goldensail.ru</a></p>
+                        <p><a href="mailto:booking@goldensail.ru">booking@goldensail.ru</a> (бронирование)</p>
+                        <p style="color: #999; font-size: 0.9rem;">Ответим в течение 24 часов</p>
+                    </div>
+
+                    <div class="info-card">
+                        <h3><span class="info-icon"><img src="SVG/geo.svg" alt="📍" width="28" height="28"></span> Адрес офиса</h3>
+                        <p>Москва, Тверская улица, д. 15</p>
+                        <p>БЦ "Парус", 8 этаж, офис 805</p>
+                        <p style="color: #999; font-size: 0.9rem;">Метро: Тверская, Пушкинская</p>
+                    </div>
+
+                    <div class="info-card">
+                        <h3><span class="info-icon"><img src="SVG/glob.svg" alt="🌐" width="28" height="28"></span> Социальные сети</h3>
+                        <p>Следите за нашими новостями и специальными предложениями</p>
+                        <div class="social-links">
+                            <a href="https://www.youtube.com/account  " class="social-link"><img src="SVG/bird.svg" alt="🐦" width="24" height="24"></a>
+                            <a href="https://web.telegram.org/  " class="social-link"><img src="SVG/telega.svg" alt="▶️" width="24" height="24"></a>
+                            <a href="https://vk.com/  " class="social-link"><img src="SVG/soo.svg" alt="💬" width="24" height="24"></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="offices-section">
+        <div class="container">
+            <h2 class="section-title">Наши офисы</h2>
+            
+            <div class="offices-grid">
+                <div class="office-card">
+                    <h3>Москва</h3>
+                    <p>Тверская ул., д. 15</p>
+                    <p> <img src="SVG/telephone.svg" alt="📞" width="16" height="16"> 
+                        +7 (495) 123-45-67</p>
+                    <p> <img src="SVG/email.svg" alt="📧" width="16" height="16"> 
+                        moscow@goldensail.ru</p>
+                </div>
+
+                <div class="office-card">
+                    <h3>Санкт-Петербург</h3>
+                    <p>Невский пр., д. 28</p>
+                    <p> <img src="SVG/telephone.svg" alt="📞" width="16" height="16"> 
+                        +7 (812) 234-56-78</p>
+                    <p> <img src="SVG/email.svg" alt="📧" width="16" height="16"> 
+                        spb@goldensail.ru</p>
+                </div>
+
+                <div class="office-card">
+                    <h3>Сочи</h3>
+                    <p>Курортный пр., д. 75</p>
+                    <p> <img src="SVG/telephone.svg" alt="📞" width="16" height="16"> 
+                        +7 (862) 345-67-89</p>
+                    <p> <img src="SVG/email.svg" alt="📧" width="16" height="16"> 
+                        sochi@goldensail.ru</p>
+                </div>
+
+                <div class="office-card">
+                    <h3>Екатеринбург</h3>
+                    <p>пр. Ленина, д. 40</p>
+                    <p> <img src="SVG/telephone.svg" alt="📞" width="16" height="16"> 
+                        +7 (343) 456-78-90</p>
+                    <p> <img src="SVG/email.svg" alt="📧" width="16" height="16"> 
+                        ekb@goldensail.ru</p>
+                </div>
+
+                <div class="office-card">
+                    <h3>Казань</h3>
+                    <p>ул. Баумана, д. 58</p>
+                    <p> <img src="SVG/telephone.svg" alt="📞" width="16" height="16"> 
+                        +7 (843) 567-89-01</p>
+                    <p> <img src="SVG/email.svg" alt="📧" width="16" height="16">
+                        kazan@goldensail.ru</p>
+                </div>
+
+                 <div class="office-card">
+                    <h3>Вологда</h3>
+                    <p>Скоро</p>
+                    <p>и в вашем</p>
+                    <p>городе</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Golden Sail</h3>
+                    <p>Туристическое агентство премиум-класса. Создаем незабываемые путешествия с 2009 года.</p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Навигация</h3>
+                    <ul>
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="tours.html">Туры</a></li>
+                        <li><a href="about.html">О компании</a></li>
+                        <li><a href="blog.html">Блог</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="contact.html">Контакты</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <ul>
+                        <li>
+                            <img src="SVG/telephone.svg" alt="📞" width="16" height="16"> 
+                            <a href="tel:+74951234567">+7 (495) 123-45-67</a>
+                        </li>
+                        <li>
+                            <img src="SVG/email.svg" alt="📧" width="16" height="16"> 
+                            <a href="mailto:info@goldensail.ru">info@goldensail.ru</a>
+                            </li>
+                        <li>
+                            <img src="SVG/geo.svg" alt="📍" width="16" height="16">
+                            Москва, Россия</li>
+                        <li>
+                            <img src="SVG/clock_footer.svg" alt="🕐" width="16" height="16">
+                            Пн-Пт: 9:00-21:00</li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Социальные сети</h3>
+                    <ul>
+                        <li><a href="https://vk.com/  ">VK</a></li>
+                        <li><a href="https://web.telegram.org/  ">Telegram</a></li>
+                        <li><a href="https://www.youtube.com/account  ">YouTube</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 Golden Sail. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
